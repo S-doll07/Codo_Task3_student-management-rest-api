@@ -5,12 +5,17 @@ require("dotenv").config();
 
 const db = require("./config/db");
 const studentRoutes = require("./routes/studentRoutes");
+const examRoutes = require("./routes/examRoutes");
+
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+
+// API Routes
 app.use("/api/students", studentRoutes);
+app.use("/api/exam-marks", examRoutes);
 
 // Welcome route
 app.get("/", (req, res) => {
